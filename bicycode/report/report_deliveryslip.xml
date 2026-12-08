@@ -9,7 +9,7 @@
         >
             <t
                 t-set="lines_with_bicycode"
-                t-value="o.move_lines.filtered(lambda x: x.product_uom_qty and any(x.move_line_ids.mapped('bicycode_ids')))"
+                t-value="o.move_ids.filtered(lambda x: x.product_uom_qty and any(x.move_line_ids.mapped('bicycode_ids')))"
             />
             <th name="th_sm_bicycode" t-if="lines_with_bicycode">
                 <strong>Bicycode</strong>
@@ -24,13 +24,13 @@
                     t-set="bicycode_values"
                     t-value="[x.name for x in move.move_line_ids.mapped('bicycode_ids') if x]"
                 />
-                <span t-esc="'; '.join(bicycode_values)" />
+                <span t-out="'; '.join(bicycode_values)" />
             </td>
         </xpath>
         <xpath expr="//th[@name='th_sml_quantity']" position="before">
             <t
                 t-set="lines_with_done_bicycode"
-                t-value="o.move_lines.filtered(lambda x: x.quantity_done and any(x.move_line_ids.mapped('bicycode_ids')))"
+                t-value="o.move_ids.filtered(lambda x: x.quantity and any(x.move_line_ids.mapped('bicycode_ids')))"
             />
             <t name="th_sml_bicycode" t-if="lines_with_done_bicycode">
                 <th>
@@ -54,7 +54,7 @@
                     t-set="bicycode_values"
                     t-value="[x.name for x in move_line.mapped('bicycode_ids') if x]"
                 />
-                <span t-esc="'; '.join(bicycode_values)" />
+                <span t-out="'; '.join(bicycode_values)" />
             </td>
         </xpath>
     </template>
@@ -66,7 +66,7 @@
         <xpath expr="//td[@name='move_line_aggregated_quantity']" position="before">
             <td t-if="lines_with_done_bicycode">
                 <span
-                    t-esc="'; '.join(aggregated_lines[line]['bicycode_done_values'])"
+                    t-out="'; '.join(aggregated_lines[line]['bicycode_done_values'])"
                 />
             </td>
         </xpath>
