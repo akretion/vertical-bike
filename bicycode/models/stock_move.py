@@ -32,22 +32,11 @@ class StockMoveLine(models.Model):
         aggregated_move_lines = super()._get_aggregated_product_quantities(**kwargs)
 
         # unfortunately the stock.move.line::_get_aggregated_product_quantities
-        # is very hard to inherit from as the key computation
-        # is not inheritable. Therefore it is rewritten here for the moment
-        # TODO : find a better solution
-        def get_aggregated_properties(move_line):
-            product_id = move_line.product_id
-            name = product_id.display_name
-            description = move_line.move_id.description_picking
-            if description == name or description == product_id.name:
-                description = False
-            return (
-                f'{product_id.id}_{name}{description or ""}'
-                f"__{move_line.product_uom_id.id}_"
-            )
-
+        # is very hard to inherit
+        # because it could not sum our bicyycode_id
         for move_line in self:
-            line_key = get_aggregated_properties(move_line)
+            aggreg = self._get_aggregated_properties(move_line)
+            line_key = aggreg["line_key"]
             aggregated_move_lines[line_key].setdefault(
                 "bicycode_done_values", set()
             ).update([x.name for x in move_line.mapped("bicycode_ids") if x])
